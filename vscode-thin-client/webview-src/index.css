@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+	color-scheme: light dark;
+}
+
+html,
+body,
+#root {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	background:
+		radial-gradient(circle at top right, color-mix(in srgb, var(--vscode-textLink-foreground) 14%, transparent) 0%, transparent 36%),
+		linear-gradient(180deg, color-mix(in srgb, var(--vscode-sideBar-background) 88%, var(--vscode-editor-background) 12%) 0%, var(--vscode-sideBar-background) 100%);
+	color: var(--vscode-foreground);
+	font-family: var(--vscode-font-family);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+*::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+	background: color-mix(in srgb, var(--vscode-scrollbarSlider-background) 82%, transparent);
+	border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+	background: var(--vscode-scrollbarSlider-hoverBackground);
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+}

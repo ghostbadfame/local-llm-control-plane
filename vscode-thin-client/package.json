@@ -1,0 +1,126 @@
+{
+  "name": "local-thin-client",
+  "displayName": "Local Thin Client",
+  "description": "VS Code thin client for local FastAPI ghost text and DeepSeek streaming.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "localThinClient",
+          "title": "Thin Client",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "localThinClient": [
+        {
+          "id": "localThinClient.sidebar",
+          "name": "Thinking Stream",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "localThinClient.openSidebar",
+        "title": "Open Thin Client Sidebar"
+      }
+    ],
+    "configuration": {
+      "title": "Local Thin Client",
+      "properties": {
+        "localThinClient.backendBaseUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8000",
+          "description": "Base URL for the local FastAPI backend."
+        },
+        "localThinClient.inlineCompletionPath": {
+          "type": "string",
+          "default": "/api/v1/editor/inline-completion",
+          "description": "HTTP path for ghost text inline completion requests."
+        },
+        "localThinClient.streamPath": {
+          "type": "string",
+          "default": "/api/v1/tasks/stream",
+          "description": "HTTP SSE path for streaming Thinking and Output events."
+        },
+        "localThinClient.defaultTask": {
+          "type": "string",
+          "default": "audit",
+          "enum": [
+            "autocomplete",
+            "search",
+            "logic",
+            "audit"
+          ],
+          "description": "Default task used when opening the chat sidebar."
+        },
+        "localThinClient.defaultUserId": {
+          "type": "string",
+          "default": "vscode-user",
+          "description": "Default user identifier sent to the local backend."
+        },
+        "localThinClient.defaultReasoning": {
+          "type": "boolean",
+          "default": true,
+          "description": "When enabled, the sidebar requests reasoning output for supported models."
+        },
+        "localThinClient.enabledLanguages": {
+          "type": "array",
+          "default": [
+            "python",
+            "typescript",
+            "javascript",
+            "typescriptreact",
+            "javascriptreact"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Document languages that should request inline ghost text."
+        },
+        "localThinClient.requestTimeoutMs": {
+          "type": "number",
+          "default": 2500,
+          "minimum": 200,
+          "description": "Timeout for inline completion HTTP requests."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "npm run build:webview && tsc -p ./",
+    "build:webview": "tsc -p ./tsconfig.webview.json && npm run build:webview:css && npm run build:webview:js",
+    "build:webview:css": "tailwindcss -i ./webview-src/index.css -o ./media/webview.css --minify",
+    "build:webview:js": "esbuild ./webview-src/main.tsx --bundle --format=iife --platform=browser --target=es2022 --jsx=automatic --outfile=./media/webview.js",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@types/react-window": "^1.8.8",
+    "@types/vscode": "^1.90.0",
+    "esbuild": "^0.25.4",
+    "eslint": "^9.6.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-window": "^1.8.10",
+    "tailwindcss": "^3.4.10",
+    "typescript": "^5.5.4"
+  }
+}
